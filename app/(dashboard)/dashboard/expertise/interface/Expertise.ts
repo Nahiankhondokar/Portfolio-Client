@@ -3,6 +3,6 @@ export interface Expertise {
   id: number;
   name: string;
   description?: string;
-  progress: string | null;
+  progress: number | null;
   status?: boolean | null;
 }
