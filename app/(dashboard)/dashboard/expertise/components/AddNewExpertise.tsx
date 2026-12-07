@@ -34,7 +34,7 @@ const mapExpertiseToForm = (expertise: Expertise) => ({
     name : expertise.name ?? "",
     description : expertise.description ?? "",
     status: expertise.status ?? true,
-    progress: expertise.progress ? expertise.progress.replace("%", "") : ""
+    progress: expertise.progress != null ? String(expertise.progress) : ""
 })
 
 const AddNewExpertise = () => {
