@@ -27,7 +27,7 @@ const AboutSection = ({ data }: { data: About }) => {
     const infoItems = [
         { icon: <User size={14} />, label: "Name", value: name },
         { icon: <MapPin size={14} />, label: "Address", value: location },
-        { icon: <Phone size={14} />, label: "Phone", value: phone || "Not Shared" },
+        { icon: <Phone size={14} />, label: "WhatsUp", value: phone || "Not Shared" },
         { icon: <Mail size={14} />, label: "Email", value: email },
         { icon: <Briefcase size={14} />, label: "Work Type", value: job_type },
         { icon: <Globe size={14} />, label: "Nationality", value: nationality },
