@@ -24,6 +24,7 @@ interface ExpertiseState {
   createExpertise: (data: FormData) => Promise<Expertise>
   updateExpertise: (id: number, data: FormData) => Promise<void>;
   deleteExpertise: (id: number) => Promise<void>;
+  toggleStatus: (id: number, status: boolean) => Promise<void>;
 
   loading: boolean;
   error?: string | null;
@@ -142,6 +143,23 @@ export const useExpertiseStore = create<ExpertiseState>((set, get) => ({
     } catch (err: unknown){
       const message = err instanceof Error ? err.message : "Unknown error";
       set({ loading: false, error: message });
+      throw err;
+    }
+  },
+
+  toggleStatus: async (id: number, status: boolean) => {
+    try {
+      await apiFetch(`expertise/${id}/status-update`, {
+        method: "PATCH",
+        body: JSON.stringify({ status })
+      });
+
+      set((state) => ({
+        expertises: state.expertises.map((exp) =>
+          exp.id === id ? { ...exp, status } : exp
+        )
+      }));
+    } catch (err: unknown) {
       throw err;
     }
   }
