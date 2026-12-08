@@ -252,7 +252,7 @@ const ExAndEduSection = ({ experiences, educations }: { experiences: Experience[
             >
                 <StatBlock
                     label="Years Exp."
-                    value={`${stats.expTotal}+`}
+                    value={`${stats.expTotal}`}
                     icon={<TrendingUp size={16} />}
                 />
                 <StatBlock
