@@ -20,6 +20,7 @@ import {toast} from "sonner";
 import {usePortfolioStore} from "@/stores/usePortfolioStore";
 import {Portfolio} from "@/app/(dashboard)/dashboard/portfolio/interface/Portfolio";
 import MediaPreview from "@/components/common/MediaPreview";
+import StatusUpdateToggle from "@/components/common/StatusUpdateToggle";
 import { usePermission } from "@/hooks/usePermission";
 
 export default function PortfolioTable() {
@@ -29,7 +30,8 @@ export default function PortfolioTable() {
         fetchPortfolio,
         loading,
         openEditModal,
-        deletePortfolio
+        deletePortfolio,
+        toggleStatus
     } = usePortfolioStore();
 
     const { canEdit, canDelete } = usePermission();
@@ -54,6 +56,7 @@ export default function PortfolioTable() {
                         <TableHead>Project Link</TableHead>
                         <TableHead>Description</TableHead>
                         <TableHead>Media</TableHead>
+                        <TableHead>Status</TableHead>
                         <TableHead>Created At</TableHead>
                         <TableHead className="text-right">Actions</TableHead>
                     </TableRow>
@@ -62,13 +65,13 @@ export default function PortfolioTable() {
                 <TableBody>
                     {loading ? (
                         <TableRow>
-                            <TableCell colSpan={7} className="text-center">
+                            <TableCell colSpan={9} className="text-center">
                                 Loading...
                             </TableCell>
                         </TableRow>
                     ) : portfolios.length === 0 ? (
                         <TableRow>
-                            <TableCell colSpan={7} className="text-center">
+                            <TableCell colSpan={9} className="text-center">
                                 No data found
                             </TableCell>
                         </TableRow>
@@ -87,6 +90,13 @@ export default function PortfolioTable() {
                                         src={portfolio.media}
                                         alt={portfolio.title}
                                         className="h-12 w-12 shadow-sm"
+                                    />
+                                </TableCell>
+                                <TableCell>
+                                    <StatusUpdateToggle
+                                        id={portfolio.id}
+                                        status={portfolio.status}
+                                        updateFn={toggleStatus}
                                     />
                                 </TableCell>
                                 <TableCell>{portfolio.created_at ?? "-"}</TableCell>

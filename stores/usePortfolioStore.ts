@@ -30,6 +30,7 @@ interface portfolioState {
   createPortfolio: (data: FormData) => Promise<Portfolio>
   updatePortfolio: (id: number, data: FormData) => Promise<void>
   deletePortfolio: (id: number) => Promise<void>
+  toggleStatus: (id: number, status: boolean) => Promise<void>;
 }
 
 export const usePortfolioStore = create<portfolioState>((set, get) => ({
@@ -151,6 +152,23 @@ export const usePortfolioStore = create<portfolioState>((set, get) => ({
         error:  "Delete failed",
       });
 
+      throw err;
+    }
+  },
+
+  toggleStatus: async (id: number, status: boolean) => {
+    try {
+      await apiFetch(`portfolios/${id}/status-update`, {
+        method: "PATCH",
+        body: JSON.stringify({ status })
+      });
+
+      set((state) => ({
+        portfolios: state.portfolios.map((portfolio) =>
+          portfolio.id === id ? { ...portfolio, status } : portfolio
+        )
+      }));
+    } catch (err: unknown) {
       throw err;
     }
   }

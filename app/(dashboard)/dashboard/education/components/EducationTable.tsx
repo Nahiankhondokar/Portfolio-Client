@@ -20,6 +20,7 @@ import { Separator } from "@/components/ui/separator";
 import ConfirmationAlert from "@/components/common/ConfirmationAlert";
 import { toast } from "sonner";
 import Pagination from "@/type/pagination/Pagination";
+import StatusUpdateToggle from "@/components/common/StatusUpdateToggle";
 import { usePermission } from "@/hooks/usePermission";
 
 export default function EducationTable() {
@@ -29,7 +30,8 @@ export default function EducationTable() {
         fetchEducations,
         loading,
         openEditModal,
-        deleteEducation
+        deleteEducation,
+        toggleStatus
     } = useEducationStore();
 
     const { canEdit, canDelete } = usePermission();
@@ -55,6 +57,7 @@ export default function EducationTable() {
                         <TableHead>Subject</TableHead>
                         <TableHead>Start</TableHead>
                         <TableHead>End</TableHead>
+                        <TableHead>Status</TableHead>
                         <TableHead className="text-right">Actions</TableHead>
                     </TableRow>
                 </TableHeader>
@@ -62,13 +65,13 @@ export default function EducationTable() {
                 <TableBody>
                     {loading ? (
                         <TableRow>
-                            <TableCell colSpan={7} className="text-center">
+                            <TableCell colSpan={9} className="text-center">
                                 Loading...
                             </TableCell>
                         </TableRow>
                     ) : educations.length === 0 ? (
                         <TableRow>
-                            <TableCell colSpan={7} className="text-center">
+                            <TableCell colSpan={9} className="text-center">
                                 No data found
                             </TableCell>
                         </TableRow>
@@ -84,6 +87,13 @@ export default function EducationTable() {
                                 <TableCell>{edu.subject ?? "-"}</TableCell>
                                 <TableCell>{edu.start_date ?? "-"}</TableCell>
                                 <TableCell>{edu.end_date ?? "-"}</TableCell>
+                                <TableCell>
+                                    <StatusUpdateToggle
+                                        id={edu.id}
+                                        status={edu.status}
+                                        updateFn={toggleStatus}
+                                    />
+                                </TableCell>
 
                                 <TableCell className="text-right">
                                     <div className="flex justify-end gap-2">

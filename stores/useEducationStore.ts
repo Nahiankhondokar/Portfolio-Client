@@ -18,6 +18,7 @@ interface EducationState {
   createEducation: (data: FormData) => Promise<Education>;
   updateEducation: (id: number, data: FormData) => Promise<void>;
   deleteEducation: (id: number) => Promise<void>
+  toggleStatus: (id: number, status: boolean) => Promise<void>;
 
   loading: boolean;
   error?: string | null;
@@ -152,6 +153,23 @@ export const useEducationStore = create<EducationState>((set, get) => ({
         loading: false,
         error: "Delete failed",
       });
+      throw err;
+    }
+  },
+
+  toggleStatus: async (id: number, status: boolean) => {
+    try {
+      await apiFetch(`educations/${id}/status-update`, {
+        method: "PATCH",
+        body: JSON.stringify({ status })
+      });
+
+      set((state) => ({
+        educations: state.educations.map((edu) =>
+          edu.id === id ? { ...edu, status } : edu
+        )
+      }));
+    } catch (err: unknown) {
       throw err;
     }
   },
