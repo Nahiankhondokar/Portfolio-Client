@@ -4,5 +4,5 @@ export interface Expertise {
   name: string;
   description?: string;
   progress: number | null;
-  status?: boolean | null;
+  status?: boolean;
 }

@@ -16,6 +16,7 @@ import { Pencil, Trash } from "lucide-react";
 import {Separator} from "@/components/ui/separator";
 import Pagination from "@/type/pagination/Pagination";
 import ConfirmationAlert from "@/components/common/ConfirmationAlert";
+import StatusUpdateToggle from "@/components/common/StatusUpdateToggle";
 import {toast} from "sonner";
 import {useExpertiseStore} from "@/stores/useExpertiseStore";
 import { usePermission } from "@/hooks/usePermission";
@@ -27,7 +28,8 @@ export default function ExpertiseTable() {
         fetchExpertise,
         loading,
         openEditModal,
-        deleteExpertise
+        deleteExpertise,
+        toggleStatus
     } = useExpertiseStore();
 
     const { canEdit, canDelete } = usePermission();
@@ -50,6 +52,7 @@ export default function ExpertiseTable() {
                         <TableHead>Name</TableHead>
                         <TableHead>Description</TableHead>
                         <TableHead>Progress</TableHead>
+                        <TableHead>Status</TableHead>
                         <TableHead className="text-right">Actions</TableHead>
                     </TableRow>
                 </TableHeader>
@@ -57,13 +60,13 @@ export default function ExpertiseTable() {
                 <TableBody>
                     {loading ? (
                         <TableRow>
-                            <TableCell colSpan={7} className="text-center">
+                            <TableCell colSpan={6} className="text-center">
                                 Loading...
                             </TableCell>
                         </TableRow>
                     ) : expertises.length === 0 ? (
                         <TableRow>
-                            <TableCell colSpan={7} className="text-center">
+                            <TableCell colSpan={6} className="text-center">
                                 No data found
                             </TableCell>
                         </TableRow>
@@ -76,6 +79,13 @@ export default function ExpertiseTable() {
                                 </TableCell>
                                 <TableCell>{expertise.description ?? "-"}</TableCell>
                                 <TableCell>{expertise.progress ?? "-"}</TableCell>
+                                <TableCell>
+                                    <StatusUpdateToggle
+                                        id={expertise.id}
+                                        status={expertise.status}
+                                        updateFn={toggleStatus}
+                                    />
+                                </TableCell>
 
                                 <TableCell className="text-right">
                                     <div className="flex justify-end gap-2">
