@@ -1,6 +1,7 @@
 export interface Education {
   id: number;
   title: string;
+  status?: boolean;
   description: string | null;
   subject: string | null;
   duration: string | null;
